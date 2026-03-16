@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Surprise</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+  font-family: monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #0077ff; /* Solid blue color /
+}
+
+#main {
+  font-size: 80px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #0077ff; / Solid blue */
+  text-align: center;
+  line-height: 0.9em;
+  white-space: pre-wrap;
+}
+
+#canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+</style>
+</head>
+<body>
+
+<div id="main">
+<!-- Big HAPPY BIRTHDAY made of small sentences -->
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const mainDiv = document.getElementById("main");
+
+// Repeat “happy birthday” to form big letters
+const text = "HAPPY BIRTHDAY";
+let finalText = "";
+
+// Make each big letter as a block of small sentences
+for(let i=0;i<text.length;i++){
+  let letter = text[i];
+  if(letter !== " "){
+    finalText += ("happy birthday ").repeat(6) + "\n"; // repeat 6 times for height
+  } else {
+    finalText += "\n";
+  }
+}
+mainDiv.textContent = finalText;
+
+// Optional: falling small sentences animation (blue)
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const drops = [];
+for(let i=0;i<150;i++){
+  drops.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    speed: Math.random()*3 + 2,
+    text: "happy birthday",
+    fontSize: Math.random()*20 + 15
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "#0077ff"; // Solid blue
+  drops.forEach(d => {
+    ctx.font = `${d.fontSize}px monospace`;
+    ctx.fillText(d.text, d.x, d.y);
+    d.y += d.speed;
+    if(d.y > canvas.height){
+      d.y = -20;
+      d.x = Math.random() * canvas.width;
+    }
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
